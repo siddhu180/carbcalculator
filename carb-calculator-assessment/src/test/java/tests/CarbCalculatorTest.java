@@ -31,8 +31,7 @@ public class CarbCalculatorTest {
     private final By inches = By.name("cheightinch");
     private final By pounds = By.name("cpound");
     private final By activity = By.name("cactivity");
-    private final By calculateButton = By.cssSelector("input[type='image']");
-
+    private final By calculateButton = By.cssSelector("input[type='submit'][value='Calculate']");
     private WebDriver driver;
     private WebDriverWait wait;
 
