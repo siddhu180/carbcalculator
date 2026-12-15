@@ -98,8 +98,8 @@ public class CarbCalculatorTest {
     }
 
     private By goalCell(String goal, int column) {
-        return By.xpath("//*[self::td or self::th][normalize-space()='" + goal
-                + "']/following-sibling::td[" + column + "]");
+        return By.xpath("//*[self::td or self::th][normalize-space(translate(., '\u00A0', ' '))='" + goal
+        + "']/following-sibling::td[" + column + "]");
     }
 
     private boolean resultsShown() {
