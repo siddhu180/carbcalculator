@@ -37,7 +37,12 @@ public class CarbCalculatorTest {
 
     @BeforeMethod
     public void setUp() {
-        driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+            if (System.getenv("CI") != null) {
+    // On a build server there is no screen, so run Chrome without a window
+        options.addArguments("--headless=new", "--no-sandbox", "--window-size=1366,900");
+}
+        driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.get(URL);
     }
